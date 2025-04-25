@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Utsava Tours and Travels - Luxury Car & Tempo Traveller Rentals in Mysore</title>
+    <meta name="description" content="Experience royal Mysuru with premium cab, tempo traveller, and luxury vehicle rentals. Explore heritage tours, outstation trips and airport transfers with Utsava.">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="assets/images/favicon.png" type="image/png">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Splide Carousel -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <link rel="stylesheet" href="assets/css/premium.css">
+    <link rel="stylesheet" href="assets/css/pages.css">
+    
+    <!-- Premium Preloader Styles -->
+    <style>
+        .premium-preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #111;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+        
+        .premium-preloader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+        
+        .premium-loader {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        
+        .royal-emblem {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            margin-bottom: 30px;
+        }
+        
+        .emblem-circle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #d4af37 10%, #f5e7a3 50%, #d4af37 90%);
+            background-size: 200% 200%;
+            animation: shimmerGlow 2s infinite alternate;
+        }
+        
+        .emblem-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100px;
+            height: 100px;
+            border: 2px solid #d4af37;
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.7);
+            animation: rotateRing 4s linear infinite;
+        }
+        
+        .emblem-accent {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(0deg);
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            overflow: visible;
+            animation: rotateAccent 10s linear infinite;
+        }
+        
+        .accent-line {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #d4af37, transparent);
+        }
+        
+        .accent-line:nth-child(1) { transform: rotate(0deg); }
+        .accent-line:nth-child(2) { transform: rotate(45deg); }
+        .accent-line:nth-child(3) { transform: rotate(90deg); }
+        .accent-line:nth-child(4) { transform: rotate(135deg); }
+        
+        .preloader-logo {
+            font-family: 'Playfair Display', serif;
+            font-weight: 800;
+            font-size: 42px;
+            color: #d4af37;
+            letter-spacing: 4px;
+            margin-bottom: 10px;
+            position: relative;
+            animation: textGlow 2s infinite alternate;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+        
+        .loader-tagline {
+            display: block;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            font-weight: 300;
+            color: #fff;
+            letter-spacing: 3px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+        
+        .loader-tagline span {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(10px);
+            animation: fadeInUp 0.3s forwards;
+        }
+        
+        .loading-bar {
+            width: 200px;
+            height: 2px;
+            background: rgba(212, 175, 55, 0.3);
+            border-radius: 2px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .loading-progress {
+            position: absolute;
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #d4af37, #f5e7a3, #d4af37);
+            background-size: 200% 200%;
+            animation: shimmerProgress 2s infinite, loadingProgress 2.5s ease-in-out forwards 0.5s;
+            border-radius: 2px;
+        }
+        
+        @keyframes textGlow {
+            0% { text-shadow: 0 0 5px rgba(212, 175, 55, 0.5); }
+            100% { text-shadow: 0 0 15px rgba(212, 175, 55, 1), 0 0 30px rgba(212, 175, 55, 0.7); }
+        }
+        
+        @keyframes shimmerGlow {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+        
+        @keyframes shimmerProgress {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+        
+        @keyframes rotateRing {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        
+        @keyframes rotateAccent {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes loadingProgress {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+        
+        .loader-tagline span:nth-child(1) { animation-delay: 0.1s; }
+        .loader-tagline span:nth-child(2) { animation-delay: 0.2s; }
+        .loader-tagline span:nth-child(3) { animation-delay: 0.3s; }
+        .loader-tagline span:nth-child(4) { animation-delay: 0.4s; }
+        .loader-tagline span:nth-child(5) { animation-delay: 0.5s; }
+        .loader-tagline span:nth-child(6) { animation-delay: 0.6s; }
+        .loader-tagline span:nth-child(7) { animation-delay: 0.7s; }
+        .loader-tagline span:nth-child(8) { animation-delay: 0.8s; }
+        .loader-tagline span:nth-child(9) { animation-delay: 0.9s; }
+        .loader-tagline span:nth-child(10) { animation-delay: 1.0s; }
+        .loader-tagline span:nth-child(11) { animation-delay: 1.1s; }
+        .loader-tagline span:nth-child(12) { animation-delay: 1.2s; }
+        .loader-tagline span:nth-child(13) { animation-delay: 1.3s; }
+        .loader-tagline span:nth-child(14) { animation-delay: 1.4s; }
+        .loader-tagline span:nth-child(15) { animation-delay: 1.5s; }
+        .loader-tagline span:nth-child(16) { animation-delay: 1.6s; }
+        .loader-tagline span:nth-child(17) { animation-delay: 1.7s; }
+        .loader-tagline span:nth-child(18) { animation-delay: 1.8s; }
+        .loader-tagline span:nth-child(19) { animation-delay: 1.9s; }
+    </style>
+</head>
+<body>
+    <!-- Premium Preloader -->
+    <div class="premium-preloader">
+        <div class="premium-loader">
+            <div class="royal-emblem">
+                <div class="emblem-circle"></div>
+                <div class="emblem-ring"></div>
+                <div class="emblem-accent">
+                    <div class="accent-line"></div>
+                    <div class="accent-line"></div>
+                    <div class="accent-line"></div>
+                    <div class="accent-line"></div>
+                </div>
+            </div>
+            <div class="preloader-logo">UTSAVA</div>
+            <div class="loader-tagline">
+                <span>E</span>
+                <span>X</span>
+                <span>P</span>
+                <span>E</span>
+                <span>R</span>
+                <span>I</span>
+                <span>E</span>
+                <span>N</span>
+                <span>C</span>
+                <span>E</span>
+                <span>&nbsp;</span>
+                <span>R</span>
+                <span>O</span>
+                <span>Y</span>
+                <span>A</span>
+                <span>L</span>
+                <span>&nbsp;</span>
+                <span>C</span>
+                <span>O</span>
+                <span>M</span>
+                <span>F</span>
+                <span>O</span>
+                <span>R</span>
+                <span>T</span>
+            </div>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-wrapper">
+                <div class="logo" data-aos="fade-right" data-aos-duration="1000">
+                    <a href="index.html" class="text-logo">
+                        <span class="text-logo-main">UTSAVA</span>
+                        <span class="text-logo-tagline">Tours & Travels</span>
+                    </a>
+                </div>
+                
+                <nav class="main-nav">
+                    <ul class="nav-list" data-aos="fade-down" data-aos-duration="1000" data-aos-delay="100" style="justify-content: center; margin: 0 auto;">
+                        <li><a href="index.html" class="active" style="color: #f5f5f5;">Home</a></li>
+                        <li><a href="about.html" style="color: #f5f5f5;">About Us</a></li>
+                        <li class="dropdown">
+                            <a href="fleet.html" style="color: #f5f5f5;">Our Fleet</a>
+                            <ul class="dropdown-menu">
+                                <li><a href="cabs.html">Premium Cabs</a></li>
+                                <li><a href="tempo-traveller.html">Tempo Traveller</a></li>
+                                <li><a href="minibus.html">Minibus</a></li>
+                                <li><a href="luxury-cars.html">Luxury Cars</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown">
+                            <a href="services.html" style="color: #f5f5f5;">Services</a>
+                            <ul class="dropdown-menu">
+                                <li><a href="local-tours.html">Heritage Tours</a></li>
+                                <li><a href="outstation.html">Outstation</a></li>
+                                <li><a href="airport-transfer.html">Airport Transfer</a></li>
+                                <li><a href="packages.html">Luxury Packages</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="contact.html" style="color: #f5f5f5;">Contact</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="header-cta" data-aos="fade-left" data-aos-duration="1000">
+                    <a href="tel:+919980199959" class="phone-link" style="color: #f5f5f5;">
+                        <i class="fas fa-phone-alt" style="color: #f5f5f5;"></i>
+                        <span style="color: #f5f5f5;">+91 9980 199959</span>
+                    </a>
+                    <a href="#booking-form" class="btn btn-primary btn-glow">Book Now</a>
+                </div>
+                
+                <div class="mobile-nav-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <!-- Video Background -->
+        <div class="hero-video-container">
+            <video autoplay muted loop id="heroVideo">
+                <source src="assets/videos/bg.mp4" type="video/mp4">
+                <source src="assets/videos/bg.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="video-overlay"></div>
+        </div>
+        
+        <div class="hero-slider splide">
+            <div class="splide__track">
+                <div class="splide__list">
+                    <div class="splide__slide hero-slide">
+                        <div class="container">
+                            <div class="hero-content" data-aos="fade-up" data-aos-duration="1200" style="text-align: center; margin: 0 auto; max-width: 800px;">
+                                <div class="hero-badge" style="margin: 0 auto 1.5rem; display: table;">Premium Transport Services</div>
+                                <h1 class="animated-heading">Experience <span class="highlight">Royal Mysuru</span> in Comfort & Style</h1>
+                                <p>Discover the heritage city with our fleet of premium vehicles and expert local drivers. Comfort, safety and luxury at unbeatable prices.</p>
+                                <div class="hero-buttons" style="justify-content: center;">
+                                    <a href="#booking-form" class="btn btn-primary btn-glow">
+                                        <span>Reserve Now</span>
+                                        <i class="fas fa-arrow-right"></i>
+                                    </a>
+                                    <a href="fleet.html" class="btn btn-outline btn-animated">
+                                        <span class="text">Explore Our Fleet</span>
+                                        <span class="icon"><i class="fas fa-arrow-right"></i></span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="splide__slide hero-slide">
+                        <div class="container">
+                            <div class="hero-content" data-aos="fade-up" data-aos-duration="120 0" style="text-align: center; margin: 0 auto; max-width: 800px;">
+                                <div class="hero-badge" style="margin: 0 auto 1.5rem; display: table;">Trusted Transport Partner</div>
+                                <h1 class="animated-heading">Your Journey <span class="highlight">Our Commitment</span></h1>
+                                <p>Safe, punctual, and luxurious transportation solutions with professionally trained drivers at your service 24/7.</p>
+                                <div class="hero-buttons" style="justify-content: center;">
+                                    <a href="#booking-form" class="btn btn-primary btn-glow">
+                                        <span>Reserve Now</span>
+                                        <i class="fas fa-arrow-right"></i>
+                                    </a>
+                                    <a href="fleet.html" class="btn btn-outline btn-animated">
+                                        <span class="text">Explore Our Fleet</span>
+                                        <span class="icon"><i class="fas fa-arrow-right"></i></span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="splide__slide hero-slide">
+                        <div class="container">
+                            <div class="hero-content" data-aos="fade-up" data-aos-duration="1200" style="text-align: center; margin: 0 auto; max-width: 800px;">
+                                <div class="hero-badge" style="margin: 0 auto 1.5rem; display: table;">Group Travel Specialists</div>
+                                <h1 class="animated-heading">Travel Together <span class="highlight">Create Memories</span></h1>
+                                <p>Spacious tempo travellers and minibuses with premium amenities for your group adventures and corporate events.</p>
+                                <div class="hero-buttons" style="justify-content: center;">
+                                    <a href="#booking-form" class="btn btn-primary btn-glow">
+                                        <span>Reserve Now</span>
+                                        <i class="fas fa-arrow-right"></i>
+                                    </a>
+                                    <a href="fleet.html" class="btn btn-outline btn-animated">
+                                        <span class="text">Explore Our Fleet</span>
+                                        <span class="icon"><i class="fas fa-arrow-right"></i></span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Floating Social Media Links -->
+        <div class="social-float" style="background: rgba(0, 0, 0, 0.1); padding: 10px; border-radius: 30px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);">
+            <a href="#" class="social-icon" style="background: #1877f2; color: white;"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-icon" style="background: #e1306c; color: white;"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-icon" style="background: #1da1f2; color: white;"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-icon" style="background: #25d366; color: white;"><i class="fab fa-whatsapp"></i></a>
+        </div>
+    </section>
+
+    <!-- Premium Booking Section -->
+    <section class="booking-section" id="booking-form">
+        <div class="container">
+            <div class="booking-container" data-aos="fade-up" data-aos-duration="1200" data-aos-offset="0">
+                <div class="booking-form-wrapper">
+                    <style>
+                        .booking-tab {
+                            transition: all 0.3s ease;
+                            cursor: pointer;
+                            position: relative;
+                        }
+                        .booking-tab:hover {
+                            background-color: rgba(212, 175, 55, 0.1);
+                        }
+                        .booking-tab.active {
+                            background-color: #d4af37;
+                            color: #fff;
+                        }
+                        .booking-tab.active::after {
+                            content: '';
+                            position: absolute;
+                            bottom: -10px;
+                            left: 50%;
+                            transform: translateX(-50%);
+                            width: 0;
+                            height: 0;
+                            border-left: 10px solid transparent;
+                            border-right: 10px solid transparent;
+                            border-top: 10px solid #d4af37;
+                        }
+                        .booking-content {
+                            display: none;
+                            transition: opacity 0.3s ease;
+                            opacity: 0;
+                            height: 0;
+                            overflow: hidden;
+                        }
+                        .booking-content.active {
+                            display: block;
+                            opacity: 1;
+                            height: auto;
+                            overflow: visible;
+                            animation: fadeIn 0.5s ease-in-out;
+                        }
+                        @keyframes fadeIn {
+                            from { opacity: 0; }
+                            to { opacity: 1; }
+                        }
+                    </style>
+                    <div class="booking-tabs">
+                        <div class="booking-tab active" data-tab="regular-booking">
+                            <i class="fas fa-car-side"></i>
+                            <span>Vehicle Booking</span>
+                        </div>
+                        <div class="booking-tab" data-tab="package-booking">
+                            <i class="fas fa-route"></i>
+                            <span>Tour Package</span>
+                        </div>
+                    </div>
+                    
+                    <div class="booking-content active" id="regular-booking">
+                        <div class="booking-header">
+                            <h2>Book Your Premium Ride</h2>
+                            <p>Luxury vehicles with professional drivers at competitive rates</p>
+                        </div>
+                        
+                        <form action="https://formspree.io/f/mnnpernz" method="post" id="main-booking-form" class="luxury-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="trip-type">Journey Type</label>
+                                    <div class="select-wrapper">
+                                        <select id="trip-type" name="trip-type" required>
+                                            <option value="one-way">One Way Trip</option>
+                                            <option value="round-trip">Round Trip</option>
+                                            <option value="multi-day">Multi-Day Rental</option>
+                                        </select>
+                                        <i class="fas fa-chevron-down"></i>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="vehicle-type">Vehicle Category</label>
+                                    <div class="select-wrapper">
+                                        <select id="vehicle-type" name="vehicle-type" required>
+                                            <option value="sedan">Sedan (4 Seater)</option>
+                                            <option value="suv">Premium SUV (6 Seater)</option>
+                                            <option value="tempo-9">Tempo Traveller (9 Seater)</option>
+                                            <option value="tempo-12">Tempo Traveller (12 Seater)</option>
+                                            <option value="tempo-16">Tempo Traveller (16 Seater)</option>
+                                            <option value="minibus">Minibus (22 Seater)</option>
+                                        </select>
+                                        <i class="fas fa-chevron-down"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="pickup-location">Pickup Location</label>
+                                    <div class="input-icon">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                        <input type="text" id="pickup-location" name="pickup-location" placeholder="Enter your pickup address" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="drop-location">Destination</label>
+                                    <div class="input-icon">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                        <input type="text" id="drop-location" name="drop-location" placeholder="Enter your destination" required>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="pickup-date">Pickup Date</label>
+                                    <div class="input-icon">
+                                        <i class="fas fa-calendar-alt"></i>
+                                        <input type="date" id="pickup-date" name="pickup-date" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="pickup-time">Pickup Time</label>
+                                    <div class="input-icon">
+                                        <i class="fas fa-clock"></i>
+                                        <input type="time" id="pickup-time" name="pickup-time" required>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="phone-number">WhatsApp Number</label>
+                                    <div class="input-icon">
+                                        <i class="fab fa-whatsapp"></i>
+                                        <input type="tel" id="phone-number" name="phone-number" placeholder="Enter your WhatsApp number" required>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row return-date-row" style="display: none;">
+                                <div class="form-group">
+                                    <label for="return-date">Return Date</label>
+                                    <div class="input-icon">
+                                        <i class="fas fa-calendar-alt"></i>
+                                        <input type="date" id="return-date" name="return-date">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="return-time">Return Time</label>
+                                    <div class="input-icon">
+                                        <i class="fas fa-clock"></i>
+                                        <input type="time" id="return-time" name="return-time">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-action">
+                                <button type="submit" class="btn btn-primary btn-luxury">
+                                    Check Availability
+                                    <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <div class="booking-content" id="package-booking">
+                        <div class="booking-header">
+                            <h2>Book a Luxury Tour Package</h2>
+                            <p>Curated experiences showcasing the best of Mysuru and beyond</p>
+                        </div>
+                        
+                        <form action="https://formspree.io/f/mnnpernz" method="post" id="package-booking-form" class="luxury-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="package-type">Select Package</label>
+                                    <div class="select-wrapper">
+                                        <select id="package-type" name="package-type" required>
+                                            <option value="mysore-local">Royal Mysore Heritage Tour (1 Day)</option>
+                                            <option value="mysore-coorg">Mysore-Coorg Escape (2 Days)</option>
+                                            <option value="mysore-ooty">Mysore-Ooty Hill Retreat (2 Days)</option>
+                                            <option value="mysore-wayanad">Mysore-Wayanad Explorer (3 Days)</option>
+                                            <option value="south-special">South India Grand Tour (5 Days)</option>
+                                        </select>
+                                        <i class="fas fa-chevron-down"></i>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="package-vehicle">Preferred Vehicle</label>
+                                    <div class="select-wrapper">
+                                        <select id="package-vehicle" name="package-vehicle" required>
+                                            <option value="sedan">Sedan (4 Seater)</option>
+                                            <option value="suv">Premium SUV (6 Seater)</option>
+                                            <option value="tempo-9">Tempo Traveller (9 Seater)</option>
+                                            <option value="tempo-12">Tempo Traveller (12 Seater)</option>
+                                        </select>
+                                        <i class="fas fa-chevron-down"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="package-date">Journey Start Date</label>
+                                    <div class="input-icon">
+                                        <i class="fas fa-calendar-alt"></i>
+                                        <input type="date" id="package-date" name="package-date" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="traveler-count">Number of Travelers</label>
+                                    <div class="input-icon">
+                                        <i class="fas fa-users"></i>
+                                        <input type="number" id="traveler-count" name="traveler-count" min="1" max="22" value="2" required>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="package-pickup">Pickup Location</label>
+                                    <div class="input-icon">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                        <input type="text" id="package-pickup" name="package-pickup" placeholder="Hotel/residence address" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="package-phone">WhatsApp Number</label>
+                                    <div class="input-icon">
+                                        <i class="fab fa-whatsapp"></i>
+                                        <input type="tel" id="package-phone" name="package-phone" placeholder="Enter your WhatsApp number" required>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-action">
+                                <button type="submit" class="btn btn-primary btn-luxury">
+                                    Request Package Details
+                                    <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="booking-features">
+                    <div class="feature-header">
+                        <h3>Why Choose Utsava</h3>
+                    </div>
+                    <div class="feature-list">
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-medal"></i>
+                            </div>
+                            <div class="feature-text">
+                                <h4>Premium Fleet</h4>
+                                <p>Well-maintained luxury vehicles</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <div class="feature-text">
+                                <h4>Professional Drivers</h4>
+                                <p>Courteous, trained and knowledgeable</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-hand-holding-usd"></i>
+                            </div>
+                            <div class="feature-text">
+                                <h4>Transparent Pricing</h4>
+                                <p>No hidden charges, all-inclusive rates</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-headset"></i>
+                            </div>
+                            <div class="feature-text">
+                                <h4>24/7 Support</h4>
+                                <p>Round-the-clock customer assistance</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="booking-testimonial">
+                        <div class="testimonial-text">
+                            <i class="fas fa-quote-left"></i>
+                            <p>Our family trip to Coorg was perfect thanks to Utsava's exceptional service and comfortable vehicles.</p>
+                            <div class="testimonial-author">- Rahul Sharma, Bangalore</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section section-padding">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up" data-aos-duration="1000">
+                <span class="section-subtitle">Our Exclusive Offerings</span>
+                <h2 class="section-title">Premium Travel Services</h2>
+                <p class="section-description">We offer a wide range of luxury travel solutions tailored to your needs</p>
+            </div>
+            
+            <div class="services-container">
+                <div class="service-card premium-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-icon">
+                        <i class="fas fa-landmark"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Mysuru Heritage Tours</h3>
+                        <p>Explore Mysore's royal heritage, magnificent palaces, and cultural landmarks with expert guides who bring history to life.</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check-circle"></i> Palace circuit tours</li>
+                            <li><i class="fas fa-check-circle"></i> Cultural experiences</li>
+                            <li><i class="fas fa-check-circle"></i> Historical insights</li>
+                        </ul>
+                        <a href="local-tours.html" class="btn-text">Discover Heritage <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="service-card premium-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-icon">
+                        <i class="fas fa-route"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Luxury Outstation Trips</h3>
+                        <p>Comfortable and reliable outstation travel to Bangalore, Coorg, Ooty, and beyond with premium vehicles and professional drivers.</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check-circle"></i> Customized itineraries</li>
+                            <li><i class="fas fa-check-circle"></i> Multi-day packages</li>
+                            <li><i class="fas fa-check-circle"></i> Experienced chauffeurs</li>
+                        </ul>
+                        <a href="outstation.html" class="btn-text">Explore Destinations <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="service-card premium-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="service-icon">
+                        <i class="fas fa-plane-arrival"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Airport Transfers</h3>
+                        <p>Punctual, hassle-free pickup and drop services to Mysore and Bangalore airports with flight tracking and meet & greet options.</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check-circle"></i> 24/7 availability</li>
+                            <li><i class="fas fa-check-circle"></i> Flight monitoring</li>
+                            <li><i class="fas fa-check-circle"></i> Door-to-airport service</li>
+                        </ul>
+                        <a href="airport-transfer.html" class="btn-text">Book Transfer <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="service-card premium-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="service-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Corporate & Group Travel</h3>
+                        <p>Spacious tempo travellers and minibuses with premium amenities for corporate events, team outings, and large group travel.</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check-circle"></i> Corporate packages</li>
+                            <li><i class="fas fa-check-circle"></i> Event transportation</li>
+                            <li><i class="fas fa-check-circle"></i> Group discounts</li>
+                        </ul>
+                        <a href="group-travel.html" class="btn-text">Group Solutions <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="service-card premium-card" data-aos="fade-up" data-aos-delay="500">
+                    <div class="service-icon">
+                        <i class="fas fa-ring"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Wedding Transportation</h3>
+                        <p>Elegant and decorative vehicles for wedding ceremonies, reception, and guest transportation with royal Mysuru-inspired themes.</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check-circle"></i> Decorated vehicles</li>
+                            <li><i class="fas fa-check-circle"></i> Guest shuttle service</li>
+                            <li><i class="fas fa-check-circle"></i> Coordination support</li>
+                        </ul>
+                        <a href="wedding.html" class="btn-text">Wedding Services <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fleet Section -->
+    <section class="fleet-section section-padding light-bg">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Our Premium Fleet</h2>
+                <p class="section-subtitle">Choose the perfect vehicle for your journey</p>
+            </div>
+            
+            <div class="fleet-slider">
+                <div class="fleet-card">
+                    <div class="fleet-image">
+                        <img src="assets/images/sedan.png" alt="Sedan Car">
+                    </div>
+                    <div class="fleet-details">
+                        <h3>Sedan</h3>
+                        <ul class="fleet-features">
+                            <li><i class="fas fa-user"></i> 4 Seater</li>
+                            <li><i class="fas fa-suitcase"></i> 2 Luggage</li>
+                            <li><i class="fas fa-snowflake"></i> AC</li>
+                        </ul>
+                        <p class="fleet-desc">Comfortable sedans ideal for small families and business travel.</p>
+                        <div class="fleet-actions">
+                            <span class="fleet-price">Starting from ₹12/km</span>
+                            <a href="#booking-form" class="btn btn-primary btn-sm">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="fleet-card">
+                    <div class="fleet-image">
+                        <img src="assets/images/Suv.png" alt="SUV">
+                    </div>
+                    <div class="fleet-details">
+                        <h3>SUV</h3>
+                        <ul class="fleet-features">
+                            <li><i class="fas fa-user"></i> 6 Seater</li>
+                            <li><i class="fas fa-suitcase"></i> 4 Luggage</li>
+                            <li><i class="fas fa-snowflake"></i> AC</li>
+                        </ul>
+                        <p class="fleet-desc">Spacious SUVs perfect for family outings and luggage space.</p>
+                        <div class="fleet-actions">
+                            <span class="fleet-price">Starting from ₹16/km</span>
+                            <a href="#booking-form" class="btn btn-primary btn-sm">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="fleet-card">
+                    <div class="fleet-image">
+                        <img src="assets/images/tt.png" alt="Tempo Traveller">
+                    </div>
+                    <div class="fleet-details">
+                        <h3>Tempo Traveller</h3>
+                        <ul class="fleet-features">
+                            <li><i class="fas fa-user"></i> 12 Seater</li>
+                            <li><i class="fas fa-suitcase"></i> 8 Luggage</li>
+                            <li><i class="fas fa-snowflake"></i> AC</li>
+                        </ul>
+                        <p class="fleet-desc">Spacious travellers ideal for group tours and family vacations.</p>
+                        <div class="fleet-actions">
+                            <span class="fleet-price">Starting from ₹22/km</span>
+                            <a href="#booking-form" class="btn btn-primary btn-sm">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="fleet-card">
+                    <div class="fleet-image">
+                        <img src="assets/images/sedan.png" alt="Minibus">
+                    </div>
+                    <div class="fleet-details">
+                        <h3>Minibus</h3>
+                        <ul class="fleet-features">
+                            <li><i class="fas fa-user"></i> 22 Seater</li>
+                            <li><i class="fas fa-suitcase"></i> 15 Luggage</li>
+                            <li><i class="fas fa-snowflake"></i> AC</li>
+                        </ul>
+                        <p class="fleet-desc">Perfect for corporate outings, school trips and large groups.</p>
+                        <div class="fleet-actions">
+                            <span class="fleet-price">Starting from ₹35/km</span>
+                            <a href="#booking-form" class="btn btn-primary btn-sm">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="fleet-card">
+                    <div class="fleet-image">
+                        <img src="assets/images/sedan.png" alt="Non AC Sedan">
+                    </div>
+                    <div class="fleet-details">
+                        <h3>Non AC Sedan</h3>
+                        <ul class="fleet-features">
+                            <li><i class="fas fa-user"></i> 4 Seater</li>
+                            <li><i class="fas fa-suitcase"></i> 2 Luggage</li>
+                            <li><i class="fas fa-route"></i> Economical</li>
+                        </ul>
+                        <p class="fleet-desc">Budget-friendly sedan option for local travel and short journeys.</p>
+                        <div class="fleet-actions">
+                            <span class="fleet-price">Starting from ₹10/km</span>
+                            <a href="#booking-form" class="btn btn-primary btn-sm">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="fleet-card">
+                    <div class="fleet-image">
+                        <img src="assets/images/sedan.png" alt="Mini Car">
+                    </div>
+                    <div class="fleet-details">
+                        <h3>Mini Car</h3>
+                        <ul class="fleet-features">
+                            <li><i class="fas fa-user"></i> 3 Seater</li>
+                            <li><i class="fas fa-suitcase"></i> 1 Luggage</li>
+                            <li><i class="fas fa-gas-pump"></i> Fuel Efficient</li>
+                        </ul>
+                        <p class="fleet-desc">Compact and economical option for solo travelers and small families.</p>
+                        <div class="fleet-actions">
+                            <span class="fleet-price">Starting from ₹8/km</span>
+                            <a href="#booking-form" class="btn btn-primary btn-sm">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="fleet-cta text-center">
+                <a href="fleet.html" class="btn btn-outline">View All Vehicles</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Routes Section -->
+    <section class="routes-section section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Popular Routes</h2>
+                <p class="section-subtitle">Explore our most booked destinations</p>
+            </div>
+            
+            <div class="routes-grid">
+                <a href="mysore-bangalore.html" class="route-card">
+                    <div class="route-image">
+                        <img src="assets/images/banglore.jpg" alt="Mysore to Bangalore">
+                        <div class="route-overlay">
+                            <h3>Mysore to Bangalore</h3>
+                            <span class="route-distance"><i class="fas fa-road"></i> 150 km</span>
+                            <span class="route-price">From ₹2,500</span>
+                        </div>
+                    </div>
+                </a>
+                
+                <a href="mysore-coorg.html" class="route-card">
+                    <div class="route-image">
+                        <img src="assets/images/coorg.jpg" alt="Mysore to Coorg">
+                        <div class="route-overlay">
+                            <h3>Mysore to Coorg</h3>
+                            <span class="route-distance"><i class="fas fa-road"></i> 120 km</span>
+                            <span class="route-price">From ₹2,200</span>
+                        </div>
+                    </div>
+                </a>
+                
+                <a href="mysore-ooty.html" class="route-card">
+                    <div class="route-image">
+                        <img src="assets/images/ooty.jpg" alt="Mysore to Ooty">
+                        <div class="route-overlay">
+                            <h3>Mysore to Ooty</h3>
+                            <span class="route-distance"><i class="fas fa-road"></i> 160 km</span>
+                            <span class="route-price">From ₹2,800</span>
+                        </div>
+                    </div>
+                </a>
+                
+                <a href="mysore-wayanad.html" class="route-card">
+                    <div class="route-image">
+                        <img src="assets/images/waynad.jpg" alt="Mysore to Wayanad">
+                        <div class="route-overlay">
+                            <h3>Mysore to Wayanad</h3>
+                            <span class="route-distance"><i class="fas fa-road"></i> 130 km</span>
+                            <span class="route-price">From ₹2,400</span>
+                        </div>
+                    </div>
+                </a>
+                
+                <a href="mysore-chikmagalur.html" class="route-card">
+                    <div class="route-image">
+                        <img src="assets/images/chikmagalur.jpg" alt="Mysore to Chikmagalur">
+                        <div class="route-overlay">
+                            <h3>Mysore to Chikmagalur</h3>
+                            <span class="route-distance"><i class="fas fa-road"></i> 180 km</span>
+                            <span class="route-price">From ₹3,000</span>
+                        </div>
+                    </div>
+                </a>
+                
+                <a href="mysore-hampi.html" class="route-card">
+                    <div class="route-image">
+                        <img src="assets/images/hampi.jpg" alt="Mysore to Hampi">
+                        <div class="route-overlay">
+                            <h3>Mysore to Hampi</h3>
+                            <span class="route-distance"><i class="fas fa-road"></i> 330 km</span>
+                            <span class="route-price">From ₹4,500</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="why-us-section section-padding light-bg">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Why Choose Utsava Tours and Travels</h2>
+                <p class="section-subtitle">Experience the Utsava difference</p>
+            </div>
+            
+            <div class="why-us-grid">
+                <div class="why-us-card">
+                    <div class="why-us-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Safety First</h3>
+                    <p>Regular vehicle maintenance and background-verified drivers for your safety.</p>
+                </div>
+                
+                <div class="why-us-card">
+                    <div class="why-us-icon">
+                        <i class="fas fa-rupee-sign"></i>
+                    </div>
+                    <h3>Transparent Pricing</h3>
+                    <p>No hidden charges. Clear pricing with all inclusions mentioned upfront.</p>
+                </div>
+                
+                <div class="why-us-card">
+                    <div class="why-us-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>24/7 Support</h3>
+                    <p>Round-the-clock customer support for assistance anytime, anywhere.</p>
+                </div>
+                
+                <div class="why-us-card">
+                    <div class="why-us-icon">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <h3>Local Expertise</h3>
+                    <p>Knowledgeable drivers who know every corner of Mysore and beyond.</p>
+                </div>
+                
+                <div class="why-us-card">
+                    <div class="why-us-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <h3>Well-Maintained Fleet</h3>
+                    <p>Clean, sanitized and regularly serviced vehicles for a comfortable journey.</p>
+                </div>
+                
+                <div class="why-us-card">
+                    <div class="why-us-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Quick Booking</h3>
+                    <p>Easy and quick online booking process with instant confirmation.</p>
+                </div>
+                
+                <div class="why-us-card">
+                    <div class="why-us-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Customer Satisfaction</h3>
+                    <p>Over 98% customer satisfaction rate with exceptional attention to your comfort.</p>
+                </div>
+                
+                <div class="why-us-card">
+                    <div class="why-us-icon">
+                        <i class="fas fa-sliders-h"></i>
+                    </div>
+                    <h3>Flexible Packages</h3>
+                    <p>Customizable travel plans that adapt to your schedule and requirements.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Customer Testimonials</h2>
+                <p class="section-subtitle">What our customers say about us</p>
+            </div>
+            
+            <div class="testimonials-slider">
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Our family trip to Coorg was amazing thanks to Utsava's tempo traveller service. Clean vehicle, punctual and courteous driver. Highly recommended!"</p>
+                    <div class="testimonial-author">
+                        <img src="assets/images/testimonial-1.jpg" alt="Rahul Sharma">
+                        <div class="author-info">
+                            <h4>Rahul Sharma</h4>
+                            <span>Bangalore</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Used their cab service for airport transfer. Driver was on time, vehicle was clean, and the journey was comfortable. Will definitely use again!"</p>
+                    <div class="testimonial-author">
+                        <img src="assets/images/testimonial-2.jpg" alt="Priya Desai">
+                        <div class="author-info">
+                            <h4>Priya Desai</h4>
+                            <span>Mumbai</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="testimonial-text">"Booked a minibus for our corporate retreat. The booking process was smooth, driver was professional, and the vehicle was comfortable for our team of 20."</p>
+                    <div class="testimonial-author">
+                        <img src="assets/images/testimonial-3.jpg" alt="Ajay Nair">
+                        <div class="author-info">
+                            <h4>Ajay Nair</h4>
+                            <span>HR Manager, TechSolutions</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" style="background-image: url('assets/images/cta-bg.jpg');">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to Experience Premium Travel?</h2>
+                <p>Book your ride now for a comfortable, safe, and memorable journey</p>
+                <div class="cta-buttons">
+                    <a href="#booking-form" class="btn btn-primary">Book Now</a>
+                    <a href="tel:+919980199959" class="btn btn-outline"><i class="fas fa-phone-alt"></i> Call Us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <a href="index.html" class="text-logo footer-text-logo">
+                            <span class="text-logo-main">UTSAVA</span>
+                            <span class="text-logo-tagline">Tours & Travels</span>
+                        </a>
+                    </div>
+                    <p class="footer-desc">Utsava Tours and Travels provides premium vehicle rental services in Mysore for local and outstation travel. Experience comfort, safety, and reliability with our diverse fleet.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="fleet.html">Our Fleet</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="packages.html">Tour Packages</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Our Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="local-tours.html">Local Tours</a></li>
+                        <li><a href="outstation.html">Outstation Trips</a></li>
+                        <li><a href="airport-transfer.html">Airport Transfers</a></li>
+                        <li><a href="corporate.html">Corporate Travel</a></li>
+                        <li><a href="wedding.html">Wedding Transportation</a></li>
+                        <li><a href="group-travel.html">Group Travel</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Contact Information</h3>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-map-marker-alt"></i> 16th Block road, Sriramapura 2nd stage, Maduvana, Mysuru, Karnataka 570008</li>
+                        <li><i class="fas fa-phone-alt"></i> <a href="tel:+919980199959">+91 9980 199959</a></li>
+                        <li><i class="fas fa-envelope"></i> <a href="mailto:info@utsavatravels.com">info@utsavatravels.com</a></li>
+                        <li><i class="fas fa-clock"></i> Open 24/7</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 Utsava Tours and Travels. All Rights Reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="privacy-policy.html">Privacy Policy</a>
+                    <a href="terms-conditions.html">Terms & Conditions</a>
+                    <a href="refund-policy.html">Refund Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/919980199959" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Back to Top Button -->
+    <a href="#" class="back-to-top" id="backToTop">
+        <i class="fas fa-chevron-up"></i>
+    </a>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    
+    <!-- AOS Animation Library -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- Splide Carousel -->
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+    
+    <!-- Custom Scripts -->
+    <script src="assets/js/main.js"></script>
+</body>
+</html> 

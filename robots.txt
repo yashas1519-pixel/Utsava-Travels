@@ -1,0 +1,22 @@
+User-agent: *
+Allow: /
+Allow: /assets/css/
+Allow: /assets/js/
+Allow: /assets/fonts/
+Disallow: /error/
+Disallow: /cgi-bin/
+
+# Allow Google Images to index images
+User-agent: Googlebot-Image
+Allow: /assets/images/
+
+# Allow Adsense bot
+User-agent: Mediapartners-Google
+Allow: /
+
+# Allow Google Mobile bot
+User-agent: Googlebot-Mobile
+Allow: /
+
+# Sitemap location
+Sitemap: https://utsavatravels.com/sitemap.xml 

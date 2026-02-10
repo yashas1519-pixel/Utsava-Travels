@@ -164,6 +164,48 @@ body.dark-mode .form-tab.active {
     opacity: 0.8;
 }
 
+.loader-tagline span {
+    display: inline-block; /* Needed for transform */
+    opacity: 0;
+    transform: translateY(20px);
+    animation: letterFadeUp 0.5s ease forwards;
+    /* Apply animation delay stagger */
+}
+
+/* Staggered animation delays for each letter */
+.loader-tagline span:nth-child(1) { animation-delay: 1.6s; }
+.loader-tagline span:nth-child(2) { animation-delay: 1.65s; }
+.loader-tagline span:nth-child(3) { animation-delay: 1.7s; }
+.loader-tagline span:nth-child(4) { animation-delay: 1.75s; }
+.loader-tagline span:nth-child(5) { animation-delay: 1.8s; }
+.loader-tagline span:nth-child(6) { animation-delay: 1.85s; }
+.loader-tagline span:nth-child(7) { animation-delay: 1.9s; }
+.loader-tagline span:nth-child(8) { animation-delay: 1.95s; }
+.loader-tagline span:nth-child(9) { animation-delay: 2.0s; }
+.loader-tagline span:nth-child(10) { animation-delay: 2.05s; }
+.loader-tagline span:nth-child(11) { animation-delay: 2.1s; } /* &nbsp; */
+.loader-tagline span:nth-child(12) { animation-delay: 2.15s; }
+.loader-tagline span:nth-child(13) { animation-delay: 2.2s; }
+.loader-tagline span:nth-child(14) { animation-delay: 2.25s; }
+.loader-tagline span:nth-child(15) { animation-delay: 2.3s; }
+.loader-tagline span:nth-child(16) { animation-delay: 2.35s; } /* &nbsp; */
+.loader-tagline span:nth-child(17) { animation-delay: 2.4s; }
+.loader-tagline span:nth-child(18) { animation-delay: 2.45s; }
+.loader-tagline span:nth-child(19) { animation-delay: 2.5s; }
+.loader-tagline span:nth-child(20) { animation-delay: 2.55s; }
+.loader-tagline span:nth-child(21) { animation-delay: 2.6s; }
+.loader-tagline span:nth-child(22) { animation-delay: 2.65s; }
+.loader-tagline span:nth-child(23) { animation-delay: 2.7s; }
+.loader-tagline span:nth-child(24) { animation-delay: 2.75s; } /* Added for the last T */
+
+
+@keyframes letterFadeUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 /* Mobile styles for preloader */
 @media (max-width: 767.98px) {
     .preloader-logo {
@@ -401,10 +443,12 @@ body.dark-mode .form-tab.active {
 }
 
 .hero-content {
-    max-width: 650px;
+    max-width: 800px; /* Keep adjusted max-width */
     padding: 40px 0 80px;
     position: relative;
     z-index: 5;
+    /* margin: 0 auto; /* Removed - Relying on .container */
+    /* text-align: center; /* Removed - Relying on .container */
 }
 
 .hero-content h1 {
@@ -424,8 +468,10 @@ body.dark-mode .form-tab.active {
 
 .hero-buttons {
     display: flex;
-    gap: 20px;
-    margin-bottom: 40px;
+    gap: 1.5rem; /* Existing gap */
+    margin-top: 3rem;
+    flex-wrap: wrap; /* Allows wrapping on smaller screens */
+    justify-content: center; /* Add this line */
 }
 
 .hero-buttons .btn {
@@ -2101,6 +2147,12 @@ input[type="time"] {
 }
 
 /* Premium Services Section */
+.services-section {
+    position: relative; /* Needed for pseudo-elements if added later */
+    /* Add a subtle background gradient */
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0), rgba(244, 228, 181, 0.08));
+}
+
 .section-header {
     text-align: center;
     margin-bottom: 60px;
@@ -2225,12 +2277,37 @@ input[type="time"] {
     height: 100%;
     min-height: 450px;
     margin-top: 40px;
+    margin-top: 35px;
+    position: relative; /* Added for ::before */
+}
+
+.premium-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 12px; /* Match card radius */
+    border: 2px solid transparent;
+    background: var(--gradient-gold) border-box;
+    mask: linear-gradient(#fff 0 0) padding-box,
+          linear-gradient(#fff 0 0);
+    -webkit-mask-composite: destination-out;
+            mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+}
+
+.premium-card:hover::before {
+    opacity: 1;
 }
 
 .premium-card:hover {
     transform: translateY(-15px);
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
-    border-color: var(--premium-gold);
+    border-color: transparent; /* Hide original border on hover */
 }
 
 .premium-card .service-icon {
@@ -2257,6 +2334,8 @@ input[type="time"] {
     flex-direction: column;
     justify-content: space-between;
     height: 100%;
+    position: relative; /* Ensure content is above the border */
+    z-index: 2;
 }
 
 .premium-card h3 {
@@ -2558,4 +2637,182 @@ body.dark-mode .text-logo-main {
     .footer-text-logo .text-logo-tagline {
         font-size: 1.2rem;
     }
-} 
+}
+
+/* ==================
+   18. Text Transition Styles
+==================== */
+.text-fade-out {
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.text-fade-in {
+    opacity: 1;
+    transition: opacity 0.5s ease-in-out;
+}
+
+/* ==================
+   16. Utility Navigation
+*/
+
+/* Style for the service buttons */
+.btn-service {
+    background: var(--gradient-gold);
+    background-size: 200% 100%; /* For gradient animation */
+    color: var(--dark); /* Use dark text for contrast */
+    font-weight: 600;
+    padding: 1rem 2rem; /* Adjust padding as needed */
+    border-radius: var(--border-radius-md);
+    box-shadow: var(--shadow-gold);
+    transition: all var(--transition-normal);
+    border: none;
+    display: inline-flex; /* Use flex for icon alignment */
+    align-items: center;
+    gap: 0.8rem;
+    animation: gradientShift 3s ease infinite; /* Apply gradient animation */
+    text-decoration: none; /* Ensure no underline */
+}
+
+.btn-service:hover {
+    box-shadow: 0 8px 20px rgba(212, 175, 55, 0.4);
+    transform: translateY(-3px);
+    color: var(--dark); /* Ensure text color remains dark on hover */
+}
+
+.btn-service i {
+    transition: transform var(--transition-normal);
+}
+
+.btn-service:hover i {
+    transform: translateX(5px);
+}
+
+@media (max-width: 991.98px) {
+    .social-float {
+        left: 15px;
+    }
+    
+    .language-selector {
+        right: 80px;
+    }
+    
+    .hero-content h1 {
+        font-size: 4.2rem;
+    }
+    
+    .hero-stats {
+        gap: 1.5rem;
+        margin-top: 1.5rem;
+    }
+    
+    .booking-form-container {
+        margin-top: -70px;
+        margin-bottom: 0;
+    }
+    
+    .form-row {
+        flex-direction: column;
+        gap: 1.2rem;
+        margin-bottom: 1.2rem;
+    }
+    
+    .booking-form {
+        padding: 1.8rem;
+    }
+    
+    .booking-form h2 {
+        font-size: 2.2rem;
+    }
+    
+    .hero-section {
+        min-height: 60vh;
+        padding-bottom: 20px;
+    }
+    
+    .hero-slide {
+        min-height: 50vh;
+        padding-top: 100px;
+        padding-bottom: 40px;
+    }
+    
+    .form-tabs {
+        margin-bottom: 1.8rem;
+    }
+    
+    .section-padding {
+        padding: 4rem 0;
+    }
+    
+    .services-section.section-padding {
+        padding-top: 40px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .social-float {
+        display: none;
+    }
+    
+    .theme-toggle {
+        top: 70px;
+    }
+    
+    .language-selector {
+        top: 70px;
+        right: 90px;
+    }
+    
+    .hero-content h1 {
+        font-size: 3.6rem;
+    }
+    
+    .hero-stats {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.8rem;
+        margin-top: 1rem;
+    }
+    
+    .stat-item {
+        flex-direction: row;
+        align-items: center;
+        gap: 1rem;
+    }
+    
+    .booking-form-container {
+        margin-top: -60px;
+        margin-bottom: 10px;
+    }
+    
+    .booking-form {
+        padding: 1.5rem;
+    }
+    
+    .form-tab {
+        padding: 1rem;
+        font-size: 1.4rem;
+    }
+    
+    .hero-section {
+        padding-bottom: 10px;
+    }
+    
+    .hero-slide {
+        min-height: auto;
+        padding-top: 90px;
+        padding-bottom: 20px;
+    }
+    
+    .form-tabs {
+        margin-bottom: 1.5rem;
+    }
+    
+    .section-padding {
+        padding: 3rem 0;
+    }
+    
+    .services-section.section-padding {
+        padding-top: 30px;
+    }
+}

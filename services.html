@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17943887193"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag("js", new Date());
+        gtag("config", "AW-17943887193");
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "name": "Premium Vehicle Rental Services",
+      "provider": {
+        "@type": "LocalBusiness",
+        "name": "Utsava Tours and Travels"
+      },
+      "areaServed": {
+        "@type": "City",
+        "name": "Mysuru"
+      },
+      "description": "Premium car rentals, tempo traveller services, local tours, outstation trips, and airport transfers in Mysuru.",
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Travel Services",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Local City Tours"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Outstation Trips"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Airport Transfers"
+            }
+          }
+        ]
+      }
+    }
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services - Utsava Tours and Travels</title>
+    <meta name="description"
+        content="Discover premium travel services from Utsava Tours and Travels. We offer outstation trips, local tours, airport transfers, and more with comfort and luxury.">
+
+    <!-- Favicon -->
+    <link rel="icon" href="assets/images/favicon.png" type="image/png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Splide Carousel -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <link rel="stylesheet" href="assets/css/premium.css">
+    <link rel="stylesheet" href="assets/css/pages.css">
+
+    <!-- Internal Styles for Services Page -->
+    <style>
+        /* Ensure adequate spacing between sections */
+        .inner-page-hero {
+            margin-bottom: 0;
+            /* Reset potentially conflicting margins */
+        }
+
+        .breadcrumb-container {
+            margin-top: 2rem;
+            /* Add space after hero */
+            margin-bottom: 3rem;
+            position: relative;
+            /* Ensure it stays in flow */
+            z-index: 5;
+            /* Keep above potential negative margins */
+        }
+
+        .service-detail-section {
+            padding-top: 4rem;
+            padding-bottom: 4rem;
+            position: relative;
+            /* Ensure context for children */
+            background-color: #ffffff;
+            /* Ensure white background for contrast */
+        }
+
+        .section-padding.light-bg {
+            /* Targeting the Premium Services section */
+            padding-top: 5rem;
+            padding-bottom: 5rem;
+            background-color: #f9f9f9;
+            /* Subtle background differentiation */
+            position: relative;
+        }
+
+        .booking-process-section {
+            padding-top: 5rem;
+            padding-bottom: 5rem;
+            position: relative;
+        }
+
+        .booking-section {
+            /* Targeting the main booking form section */
+            padding-top: 5rem;
+            padding-bottom: 5rem;
+            position: relative;
+            background-color: #f9f9f9;
+            /* Match light-bg or choose another subtle color */
+        }
+
+        /* Reset negative margin on booking form container if it exists */
+        /* This might be needed if global styles pull it up */
+        #booking-form .booking-container,
+        #booking-form .booking-form-wrapper {
+            margin-top: 0;
+        }
+
+        /* Premium Look Enhancements */
+        .services-intro-content .services-intro-text h3 {
+            font-size: 2.2rem;
+            /* Slightly larger heading */
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 0.8rem;
+            display: inline-block;
+        }
+
+        .services-intro-content .service-highlights-box h4 {
+            font-size: 1.8rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .services-intro-content .service-highlights-list li {
+            margin-bottom: 0.8rem;
+            font-size: 1.5rem;
+        }
+
+        .services-intro-content .service-highlights-list li i {
+            color: var(--primary-color);
+            margin-right: 10px;
+        }
+
+        .premium-card {
+            border: 1px solid #eee;
+            /* Subtle border */
+            transition: all 0.3s ease-in-out;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            /* Softer shadow */
+        }
+
+        .premium-card:hover {
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.15);
+            /* Gold-tinted shadow on hover */
+            border-color: rgba(212, 175, 55, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .premium-card .service-icon i {
+            color: var(--primary-color);
+            /* Ensure icon color */
+        }
+
+        .premium-card h3 {
+            font-size: 2rem;
+            /* Refined heading size */
+            margin-bottom: 1.2rem;
+        }
+
+        .premium-card p {
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .premium-card .service-features {
+            margin-bottom: 1.5rem;
+        }
+
+        .premium-card .service-features li {
+            font-size: 1.4rem;
+        }
+
+        .premium-card .btn-text {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        /* Process Steps Enhancements - Reverted to original styling */
+        /*
+        .process-step {
+            background-color: #fff;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.07);
+             border-left: 4px solid var(--primary-color);
+             transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+         .process-step:hover {
+            transform: translateY(-3px);
+             box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+         }
+        .process-step .step-number span {
+            background-color: var(--primary-color);
+            color: #fff;
+             font-weight: 700;
+        }
+         .process-step h3 {
+             font-size: 1.8rem;
+             margin-bottom: 0.8rem;
+         }
+         */
+
+        /* Enhancements for Comprehensive Travel Solutions Section */
+        .services-intro-content .row {
+            align-items: center;
+            /* Vertically align image and text */
+        }
+
+        .services-intro-content img.full-width-img {
+            border-radius: 8px;
+            /* Slightly rounded corners */
+            border: 1px solid #eee;
+            /* Add subtle border */
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .services-intro-text {
+            padding: 2.5rem 3rem;
+            /* Generous padding */
+            background-color: #fdfdfd;
+            /* Very light background to subtly lift text */
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+            /* Gold accent */
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+            margin-left: -15px;
+            /* Optional: slightly overlap image if desired, adjust padding if used */
+            position: relative;
+            /* Ensure it sits above */
+            z-index: 2;
+        }
+
+        .services-intro-text h3 {
+            /* Re-style heading within this section */
+            font-size: 2.6rem;
+            /* Larger, more prominent */
+            font-family: var(--heading-font);
+            /* Ensure premium font */
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+            border-bottom: none;
+            /* Remove previous border */
+            display: block;
+            /* Ensure it takes full width */
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .services-intro-text h3::after {
+            /* Add a subtle gold underline */
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background-color: var(--primary-color);
+        }
+
+        .services-intro-text p {
+            font-size: 1.6rem;
+            /* Slightly larger paragraph text */
+            line-height: 1.8;
+            /* Increased line height for readability */
+            color: #555;
+            /* Softer text color */
+            margin-bottom: 1.5rem;
+        }
+
+        .service-highlights-box {
+            margin-top: 2.5rem;
+            padding: 2rem 2.5rem;
+            background-color: #f9f9f9;
+            /* Subtle background for highlights box */
+            border-radius: 6px;
+            border: 1px solid #eee;
+            border-left: 3px solid var(--secondary-color);
+            /* Different color accent? */
+        }
+
+        .service-highlights-box h4 {
+            font-size: 1.9rem;
+            /* Adjusted size */
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+            /* More space below heading */
+        }
+
+        .service-highlights-list li {
+            font-size: 1.5rem;
+            /* Keep list item size */
+            color: #444;
+            margin-bottom: 1rem;
+            /* Increase spacing between items */
+            display: flex;
+            align-items: flex-start;
+            /* Align icon with first line of text */
+        }
+
+        .service-highlights-list li i {
+            color: var(--primary-color);
+            margin-right: 12px;
+            /* More space for icon */
+            font-size: 1.6rem;
+            /* Slightly larger icon */
+            width: 20px;
+            /* Ensure alignment */
+            text-align: center;
+            margin-top: 3px;
+            /* Align icon slightly lower */
+        }
+
+        /* Booking Form Enhancements */
+        .booking-form-wrapper {
+            background-color: #ffffff;
+            border-radius: 12px;
+            padding: 2.5rem 3rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-top: 5px solid var(--primary-color);
+        }
+
+        .booking-form-wrapper .booking-header h2 {
+            font-size: 2.4rem;
+            color: var(--dark);
+            border-bottom: 1px solid #eee;
+            padding-bottom: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .booking-form-wrapper .booking-header p {
+            font-size: 1.5rem;
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        .quick-booking-form .form-group label {
+            font-weight: 600;
+            font-size: 1.4rem;
+            margin-bottom: 0.6rem;
+            color: #444;
+        }
+
+        .quick-booking-form .form-control,
+        .quick-booking-form .input-icon input,
+        .quick-booking-form select {
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            padding: 10px 15px;
+            height: 45px;
+            /* Consistent height */
+            font-size: 1.5rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .quick-booking-form .form-control:focus,
+        .quick-booking-form .input-icon input:focus,
+        .quick-booking-form select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+            outline: none;
+        }
+
+        .quick-booking-form textarea.form-control {
+            height: auto;
+            /* Allow textarea to grow */
+        }
+
+        .quick-booking-form .btn-luxury {
+            /* Style the submit button */
+            padding: 12px 25px;
+            font-size: 1.6rem;
+            font-weight: 700;
+            background: var(--gradient-gold);
+            /* Use gold gradient */
+            border: none;
+            color: #000;
+            box-shadow: var(--shadow-gold);
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .quick-booking-form .btn-luxury:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(212, 175, 55, 0.3);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Main Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-wrapper">
+                <div class="logo" data-aos="fade-right" data-aos-duration="1000">
+                    <a href="index.html" class="text-logo">
+                        <span class="text-logo-main">UTSAVA</span>
+                        <span class="text-logo-tagline">Tours & Travels</span>
+                    </a>
+                </div>
+
+                <nav class="main-nav">
+                    <ul class="nav-list" data-aos="fade-down" data-aos-duration="1000" data-aos-delay="100"
+                        style="justify-content: center; margin: 0 auto;">
+                        <li><a href="index.html" style="color: #f5f5f5;">Home</a></li>
+                        <li><a href="about.html" style="color: #f5f5f5;">About Us</a></li>
+                        <li><a href="fleet.html" style="color: #f5f5f5;">Our Fleet</a></li>
+                        <li><a href="services.html" class="active" style="color: #f5f5f5;">Services</a></li>
+                        <li><a href="contact.html" style="color: #f5f5f5;">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <div class="header-cta" data-aos="fade-left" data-aos-duration="1000">
+                    <a href="tel:+919482517199" class="phone-link" style="color: #f5f5f5;">
+                        <i class="fas fa-phone-alt" style="color: #f5f5f5;"></i>
+                        <span style="color: #f5f5f5;">+91 94825 17199</span>
+                    </a>
+                    <a href="https://wa.me/919482517199?text=Hello%20Utsava%20Travels%2C%20I'd%20like%20to%20make%20a%20booking."
+                        class="btn btn-primary btn-glow" target="_blank">Call Now</a>
+                </div>
+
+                <div class="mobile-nav-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Hero Banner -->
+    <section class="inner-page-hero" style="background-image: url('assets/images/common-bg.jpg');">
+        <div class="container">
+            <div class="inner-page-content" data-aos="fade-up" data-aos-duration="1200">
+                <h1 class="animated-heading">Our <span class="highlight">Services</span></h1>
+                <p>Premium travel solutions tailored to your comfort, safety, and luxury needs</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb-container">
+        <div class="container">
+            <ul class="breadcrumb">
+                <li><a href="index.html">Home</a></li>
+                <li class="active">Services</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Service Detail Section -->
+    <section class="service-detail-section section-padding">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up" data-aos-duration="1000">
+                <span class="section-subtitle">What We Offer</span>
+                <h2 class="section-title">Comprehensive Travel Solutions</h2>
+                <p class="section-description">Discover our range of premium services designed to make your travel
+                    experience exceptional</p>
+            </div>
+
+            <div class="services-intro-content">
+                <div class="row" data-aos="fade-up" data-aos-duration="1200">
+
+                    <div class="col-md-6">
+                        <div class="services-intro-text">
+                            <h3>Travel Excellence Since 2010</h3>
+                            <p>At Utsava Tours and Travels, we take pride in offering meticulously crafted travel
+                                services that combine comfort, safety, and luxury. Our comprehensive range of services
+                                is designed to cater to diverse travel needs while maintaining the highest standards of
+                                customer care.</p>
+                            <p>Whether you're exploring the royal heritage of Mysuru, embarking on an outstation
+                                adventure, requiring reliable airport transfers, or seeking luxurious travel packages,
+                                our experienced team ensures that every journey becomes a memorable experience.</p>
+                            <div class="service-highlights-box">
+                                <h4>Why Choose Our Services?</h4>
+                                <ul class="service-highlights-list">
+                                    <li><i class="fas fa-check-circle"></i> Professional, courteous drivers</li>
+                                    <li><i class="fas fa-check-circle"></i> Well-maintained premium vehicles</li>
+                                    <li><i class="fas fa-check-circle"></i> 24/7 customer support</li>
+                                    <li><i class="fas fa-check-circle"></i> Competitive transparent pricing</li>
+                                    <li><i class="fas fa-check-circle"></i> Customizable travel plans</li>
+                                    <li><i class="fas fa-check-circle"></i> Complimentary amenities</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Premium Services Section -->
+    <section class="section-padding light-bg">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up" data-aos-duration="1000">
+                <span class="section-subtitle">Explore Our Services</span>
+                <h2 class="section-title">Premium Travel Services</h2>
+                <p class="section-description">Select from our range of specialized travel services</p>
+            </div>
+
+            <div class="services-container">
+                <!-- Heritage Tours Service Card -->
+                <div class="premium-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-icon">
+                        <i class="fas fa-landmark"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Mysuru Heritage Tours</h3>
+                        <p>Explore the royal heritage and cultural splendor of Mysuru with our guided tours to palaces,
+                            museums, and historical sites.</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check"></i> Expert local guides</li>
+                            <li><i class="fas fa-check"></i> Customizable itineraries</li>
+                            <li><i class="fas fa-check"></i> Premium air-conditioned vehicles</li>
+                            <li><i class="fas fa-check"></i> Complimentary refreshments</li>
+                        </ul>
+                        <a href="https://wa.me/919482517199?text=Hello%20Utsava%20Travels%2C%20I'd%20like%20to%20book%20a%20Mysuru%20Heritage%20Tour."
+                            class="btn-text" target="_blank">Book Now <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Luxury Outstation Trips Service Card -->
+                <div class="premium-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-icon">
+                        <i class="fas fa-route"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Luxury Outstation Trips</h3>
+                        <p>Travel to nearby destinations like Coorg, Bangalore, Ooty, and Wayanad in comfort with our
+                            outstation travel services.</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check"></i> Experienced interstate drivers</li>
+                            <li><i class="fas fa-check"></i> Flexible booking options</li>
+                            <li><i class="fas fa-check"></i> Well-maintained luxury vehicles</li>
+                            <li><i class="fas fa-check"></i> 24/7 customer assistance</li>
+                        </ul>
+                        <a href="https://wa.me/919482517199?text=Hello%20Utsava%20Travels%2C%20I'd%20like%20to%20book%20a%20Luxury%20Outstation%20Trip."
+                            class="btn-text" target="_blank">Book Now <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Airport Transfers Service Card -->
+                <div class="premium-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="service-icon">
+                        <i class="fas fa-plane-departure"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Airport Transfers</h3>
+                        <p>Enjoy reliable and punctual airport pickup and drop services to Mysore, Bangalore, and
+                            Coimbatore airports.</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check"></i> Flight tracking</li>
+                            <li><i class="fas fa-check"></i> 24/7 availability</li>
+                            <li><i class="fas fa-check"></i> Meet & greet service</li>
+                            <li><i class="fas fa-check"></i> No hidden charges</li>
+                        </ul>
+                        <a href="https://wa.me/919482517199?text=Hello%20Utsava%20Travels%2C%20I'd%20like%20to%20book%20an%20Airport%20Transfer."
+                            class="btn-text" target="_blank">Book Now <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Corporate & Group Travel Service Card -->
+                <div class="premium-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="service-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Corporate & Group Travel</h3>
+                        <p>Specialized transportation solutions for corporate events, team outings, and large group
+                            travel needs.</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check"></i> Customized fleet arrangements</li>
+                            <li><i class="fas fa-check"></i> Corporate billing options</li>
+                            <li><i class="fas fa-check"></i> Professional uniformed drivers</li>
+                            <li><i class="fas fa-check"></i> Group discounts available</li>
+                        </ul>
+                        <a href="https://wa.me/919482517199?text=Hello%20Utsava%20Travels%2C%20I'd%20like%20to%20inquire%20about%20Corporate%2FGroup%20Travel."
+                            class="btn-text" target="_blank">Book Now <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Wedding Transportation Service Card -->
+                <div class="premium-card" data-aos="fade-up" data-aos-delay="500">
+                    <div class="service-icon">
+                        <i class="fas fa-ring"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Wedding Transportation</h3>
+                        <p>Make your special day memorable with our premium wedding transportation services for the
+                            bridal party and guests.</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check"></i> Decorated luxury vehicles</li>
+                            <li><i class="fas fa-check"></i> Coordinated fleet services</li>
+                            <li><i class="fas fa-check"></i> Punctual and reliable</li>
+                            <li><i class="fas fa-check"></i> Special wedding packages</li>
+                        </ul>
+                        <a href="https://wa.me/919482517199?text=Hello%20Utsava%20Travels%2C%20I'd%20like%20to%20inquire%20about%20Wedding%20Transportation."
+                            class="btn-text" target="_blank">Book Now <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Process Section -->
+    <section class="booking-process-section section-padding">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up" data-aos-duration="1000">
+                <span class="section-subtitle">Simple & Seamless</span>
+                <h2 class="section-title">How Our Service Works</h2>
+                <p class="section-description">Four simple steps to book your perfect travel experience with us</p>
+            </div>
+
+            <div class="process-steps" data-aos="fade-up" data-aos-duration="1200">
+                <div class="process-step">
+                    <div class="step-number">
+                        <span>01</span>
+                    </div>
+                    <div class="step-content">
+                        <h3>Choose Your Service</h3>
+                        <p>Select from our range of premium services that best suits your travel needs.</p>
+                    </div>
+                </div>
+
+                <div class="process-step">
+                    <div class="step-number">
+                        <span>02</span>
+                    </div>
+                    <div class="step-content">
+                        <h3>Book Online or Call</h3>
+                        <p>Make a reservation through our website or call our customer service team.</p>
+                    </div>
+                </div>
+
+                <div class="process-step">
+                    <div class="step-number">
+                        <span>03</span>
+                    </div>
+                    <div class="step-content">
+                        <h3>Receive Confirmation</h3>
+                        <p>Get instant confirmation and details of your booking via email or SMS.</p>
+                    </div>
+                </div>
+
+                <div class="process-step">
+                    <div class="step-number">
+                        <span>04</span>
+                    </div>
+                    <div class="step-content">
+                        <h3>Enjoy Your Journey</h3>
+                        <p>Relax and enjoy as our professional team takes care of your travel experience.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <!-- Footer Column 1: Logo, Desc, Social -->
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <a href="index.html" class="text-logo footer-text-logo">
+                            <span class="text-logo-main">UTSAVA</span>
+                            <span class="text-logo-tagline">Tours & Travels</span>
+                        </a>
+                    </div>
+                    <p class="footer-desc">Utsava Tours and Travels provides premium vehicle rental services in Mysore
+                        for local and outstation travel. Experience comfort, safety, and reliability with our diverse
+                        fleet.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="https://wa.me/919482517199"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <!-- Footer Column 2: Quick Links -->
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="fleet.html">Our Fleet</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="packages.html">Tour Packages</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Footer Column 3: Contact Info -->
+                <div class="footer-col">
+                    <h3>Contact Information</h3>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-map-marker-alt"></i> 16th Block road, Sriramapura 2nd stage, Maduvana,
+                            Mysuru, Karnataka 570008</li>
+                        <li><i class="fas fa-phone-alt"></i> <a href="tel:+919482517199">+91 94825 17199</a></li>
+                        <li><i class="fas fa-clock"></i> Open 24/7</li>
+                    </ul>
+                </div>
+            </div>
+
+            <p>&copy; 2023 Utsava Tours and Travels. All Rights Reserved.</p>
+            <div class="footer-bottom-links">
+                <a href="privacy-policy.html">Privacy Policy</a>
+                <a href="terms-conditions.html">Terms & Conditions</a>
+            </div>
+        </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/919482517199" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Back to Top Button -->
+    <a href="#" class="back-to-top" id="backToTop">
+        <i class="fas fa-chevron-up"></i>
+    </a>
+
+    <!-- Script Includes -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>

@@ -7,6 +7,12 @@
 document.addEventListener('DOMContentLoaded', function() {
     'use strict';
 
+    // Add 'inner-page' class to body for all pages except homepage
+    const currentPath = window.location.pathname;
+    if (!currentPath.endsWith('/') && !currentPath.endsWith('index.html') && !currentPath.endsWith('index.htm')) {
+        document.body.classList.add('inner-page');
+    }
+    
     // Handle preloader
     setupPreloader();
     
@@ -49,6 +55,9 @@ document.addEventListener('DOMContentLoaded', function() {
     // Initialize video background adjustments
     adjustVideoBackground();
     
+    // Initialize Hero Text Transitions
+    initHeroTextTransitions();
+    
     // Double check form tabs initialization after a short delay
     setTimeout(function() {
         setupFormTabs();
@@ -59,6 +68,9 @@ document.addEventListener('DOMContentLoaded', function() {
 window.addEventListener('load', function() {
     // Final check for form tabs after everything has loaded
     setupFormTabs();
+    
+    // Re-initialize mobile nav on window load to ensure it works
+    setupMobileNav();
 });
 
 /**
@@ -97,7 +109,8 @@ function initAOS() {
  * Initialize all sliders
  */
 function initSliders() {
-    // Hero slider
+    // Hero slider - REMOVED
+    /*
     const heroSlider = document.querySelector('.hero-slider');
     
     if (heroSlider && typeof Splide !== 'undefined') {
@@ -108,10 +121,11 @@ function initSliders() {
             interval: 6000,
             speed: 1500,
             arrows: false,
-            pagination: true,
+            pagination: false,
             pauseOnHover: false
         }).mount();
     }
+    */
     
     // Fleet slider
     const fleetSlider = document.querySelector('.fleet-slider');
@@ -162,6 +176,16 @@ function initSliders() {
             }
         }).mount();
     }
+    
+    adjustVideoBackground();
+    
+    // Initialize Hero Text Transitions
+    initHeroTextTransitions();
+    
+    // Double check form tabs initialization after a short delay
+    setTimeout(function() {
+        setupFormTabs();
+    }, 500);
 }
 
 /**
@@ -203,8 +227,14 @@ function setupMobileNav() {
     const dropdowns = document.querySelectorAll('.dropdown');
     
     if (mobileToggle && mainNav) {
-        // Toggle mobile menu
-        mobileToggle.addEventListener('click', function() {
+        // Remove any existing event listeners (to prevent duplicates)
+        const oldToggle = mobileToggle.cloneNode(true);
+        mobileToggle.parentNode.replaceChild(oldToggle, mobileToggle);
+        
+        // Add the click event listener to the new toggle
+        oldToggle.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
             this.classList.toggle('active');
             mainNav.classList.toggle('active');
             document.body.classList.toggle('nav-open');
@@ -212,26 +242,35 @@ function setupMobileNav() {
         
         // Close menu when clicking outside
         document.addEventListener('click', function(e) {
-            if (!mainNav.contains(e.target) && !mobileToggle.contains(e.target) && mainNav.classList.contains('active')) {
-                mainNav.classList.remove('active');
-                mobileToggle.classList.remove('active');
-                document.body.classList.remove('nav-open');
+            // Only proceed if the nav is open
+            if (mainNav.classList.contains('active')) {
+                // Check if click is outside both the nav and toggle button
+                if (!mainNav.contains(e.target) && !oldToggle.contains(e.target)) {
+                    oldToggle.classList.remove('active');
+                    mainNav.classList.remove('active');
+                    document.body.classList.remove('nav-open');
+                }
             }
         });
-    }
-    
-    // Mobile dropdown toggles
-    if (dropdowns.length > 0) {
-        dropdowns.forEach(dropdown => {
-            const dropdownLink = dropdown.querySelector('a');
-            
-            if (window.innerWidth < 992 && dropdownLink) {
-                dropdownLink.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    dropdown.classList.toggle('active');
-                });
-            }
-        });
+        
+        // Handle dropdowns in mobile menu
+        if (dropdowns) {
+            dropdowns.forEach(function(dropdown) {
+                const dropdownLink = dropdown.querySelector('a');
+                
+                if (dropdownLink) {
+                    dropdownLink.addEventListener('click', toggleDropdown);
+                }
+                
+                function toggleDropdown(e) {
+                    // Only handle dropdown toggle in mobile view
+                    if (window.innerWidth <= 991.98) {
+                        e.preventDefault();
+                        dropdown.classList.toggle('active');
+                    }
+                }
+            });
+        }
     }
 }
 
@@ -296,49 +335,75 @@ function setupBackToTop() {
 }
 
 /**
- * Setup form validation
+ * Sets up form validation and WhatsApp redirection for booking/contact forms.
  */
 function setupFormValidation() {
-    const bookingForm = document.getElementById('main-booking-form');
-    const packageForm = document.getElementById('package-booking-form');
-    
-    const validateForm = function(e) {
-        // Basic validation
-        let isValid = true;
-        const formInputs = this.querySelectorAll('input, select');
-        
-        formInputs.forEach(input => {
-            if (input.hasAttribute('required') && !input.value.trim()) {
-                isValid = false;
-                input.classList.add('error');
-            } else {
-                input.classList.remove('error');
+    const formsToRedirect = document.querySelectorAll('.quick-booking-form, .contact-form'); // Select booking and contact forms
+
+    formsToRedirect.forEach(form => {
+        form.addEventListener('submit', function(e) {
+            e.preventDefault(); // Prevent default form submission (e.g., to Formspree)
+
+            // Basic client-side validation (optional, but recommended)
+            let isValid = true;
+            const requiredFields = form.querySelectorAll('[required]');
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    isValid = false;
+                    // Add some visual feedback for invalid fields if needed
+                    field.style.border = '1px solid red'; 
+                } else {
+                    field.style.border = ''; // Reset border
+                }
+            });
+
+            if (!isValid) {
+                alert('Please fill in all required fields.'); // Simple feedback
+                return; // Stop if validation fails
             }
+            
+            // --- WhatsApp Redirection Logic ---
+            const formData = new FormData(form);
+            let message = "";
+
+            // Determine message prefix based on form type
+            if (form.classList.contains('contact-form')) {
+                message = "Hello Utsava Travels, I have the following inquiry:\n\n";
+            } else { // Assume booking form
+                 message = "Hello Utsava Travels, I'd like to submit the following booking details:\n\n";
+            }
+
+            // Build message body from form data
+            formData.forEach((value, key) => {
+                // Format key names for better readability (e.g., 'pickup_location' -> 'Pickup Location')
+                const formattedKey = key.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+                if (value && value.trim()) { // Only include fields with non-empty values
+                    message += `${formattedKey}: ${value.trim()}\n`;
+                }
+            });
+
+            message += "\nPlease get back to me soon."; // Add a closing line
+
+            // URL-encode the message
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappNumber = "919482517199"; // Your WhatsApp number without '+' or spaces
+            const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+
+            // Open WhatsApp in a new tab/window
+            window.open(whatsappURL, '_blank');
+
+            // Optional: Reset the form after preparing the message
+            // form.reset(); 
+            // requiredFields.forEach(field => field.style.border = ''); // Reset validation styles
+
+            // Optional: Give user feedback (though the redirect might be quick)
+            // alert("Redirecting to WhatsApp with your booking details...");
+
         });
-        
-        if (!isValid) {
-            e.preventDefault(); // Only prevent submission if validation fails
-            alert('Please fill all required fields');
-        }
-        
-        // If form is valid, let Formspree handle the submission
-        // Add name identifier field for Formspree to identify which form was submitted
-        if (isValid && !this.querySelector('input[name="_form_type"]')) {
-            const formTypeInput = document.createElement('input');
-            formTypeInput.type = 'hidden';
-            formTypeInput.name = '_form_type';
-            formTypeInput.value = this.id === 'main-booking-form' ? 'vehicle_booking' : 'package_booking';
-            this.appendChild(formTypeInput);
-        }
-    };
-    
-    if (bookingForm) {
-        bookingForm.addEventListener('submit', validateForm);
-    }
-    
-    if (packageForm) {
-        packageForm.addEventListener('submit', validateForm);
-    }
+    });
+
+    // Remove any existing simple validation logic if it conflicts
+    // (Assuming the original setupFormValidation just added basic checks)
 }
 
 /**
@@ -565,6 +630,112 @@ function adjustVideoBackground() {
         // Adjust on resize
         window.addEventListener('resize', setupVideo);
     }
+}
+
+/**
+ * Initializes the text transitions for the static hero section.
+ */
+function initHeroTextTransitions() {
+    const badgeEl = document.getElementById('hero-badge-element');
+    const headingEl = document.getElementById('hero-heading-element');
+    const paragraphEl = document.getElementById('hero-paragraph-element');
+    const button1El = document.getElementById('hero-button1-element');
+    const button1Icon = document.getElementById('hero-button1-icon');
+    const button1Text = document.getElementById('hero-button1-text');
+    const button2El = document.getElementById('hero-button2-element');
+    const button2Icon = document.getElementById('hero-button2-icon');
+    const button2Text = document.getElementById('hero-button2-text');
+
+    if (!headingEl || !paragraphEl || !badgeEl || !button1El || !button2El) return;
+
+    const heroContent = [
+        {
+            badge: "Premium Transport at Affordable Rates",
+            heading: "Experience <span class='highlight'>Royal Comfort</span> at Fair Prices",
+            paragraph: "Discover Mysuru and beyond with our fleet of well-maintained vehicles and expert drivers. Unmatched comfort, safety, and luxury without the premium price tag.",
+            button1: { text: "Book Your Journey", href: "https://wa.me/919482517199?text=Hello%20Utsava%20Travels%2C%20I'd%20like%20to%20book%20a%20journey.", icon: "fa-calendar-check" },
+            button2: { text: "Explore Services", href: "services.html", icon: "fa-briefcase" }
+        },
+        {
+            badge: "Luxury Travel, Budget-Friendly Prices",
+            heading: "Your Journey, <span class='highlight'>Our Commitment</span> to Value",
+            paragraph: "Enjoy safe, punctual, and comfortable transportation solutions with competitive rates and no hidden charges, available 24/7 for your convenience.",
+            button1: { text: "Book Your Journey", href: "https://wa.me/919482517199?text=Hello%20Utsava%20Travels%2C%20I'd%20like%20to%20inquire%20about%20a%20booking.", icon: "fa-calendar-check" },
+            button2: { text: "View Our Fleet", href: "fleet.html", icon: "fa-car" }
+        },
+        {
+            badge: "Group Travel with Cost Savings",
+            heading: "Travel Together, <span class='highlight'>Save Together</span>",
+            paragraph: "Spacious Tempo Travellers and Minibuses with premium amenities at group-friendly rates, perfect for family trips and corporate events.",
+            button1: { text: "Book For Your Group", href: "https://wa.me/919482517199?text=Hello%20Utsava%20Travels%2C%20I'd%20like%20to%20book%20for%20a%20group.", icon: "fa-users" },
+            button2: { text: "See Group Vehicles", href: "fleet.html#tempo-traveller", icon: "fa-bus" }
+        },
+        {
+            badge: "Reliable & Economical Transfers",
+            heading: "Seamless Transfers, <span class='highlight'>Sensible Pricing</span>",
+            paragraph: "Dependable airport pickups/drops and tailored corporate travel solutions combining professionalism with competitive rates to meet your budget.",
+            button1: { text: "Book Airport Transfer", href: "https://wa.me/919482517199?text=Hello%20Utsava%20Travels%2C%20I'd%20like%20to%20book%20an%20airport%20transfer.", icon: "fa-plane-departure" },
+            button2: { text: "Corporate Inquiry", href: "contact.html", icon: "fa-briefcase" }
+        }
+    ];
+
+    let currentIndex = 0;
+    const intervalTime = 6000; // Match previous slide interval
+    const fadeDuration = 500; // Duration of the fade animation (ms)
+
+    function updateHeroContent() {
+        // Fade out current content
+        badgeEl.classList.add('text-fade-out');
+        headingEl.classList.add('text-fade-out');
+        paragraphEl.classList.add('text-fade-out');
+        button1El.classList.add('text-fade-out');
+        button2El.classList.add('text-fade-out');
+
+        setTimeout(() => {
+            // Update content after fade out
+            currentIndex = (currentIndex + 1) % heroContent.length;
+            const content = heroContent[currentIndex];
+
+            badgeEl.textContent = content.badge;
+            headingEl.innerHTML = content.heading;
+            paragraphEl.textContent = content.paragraph;
+
+            button1Text.textContent = content.button1.text;
+            button1El.href = content.button1.href;
+            button1Icon.className = `fas ${content.button1.icon}`;
+
+            button2Text.textContent = content.button2.text;
+            button2El.href = content.button2.href;
+            button2Icon.className = `fas ${content.button2.icon}`;
+
+            // Fade in new content - Delay this slightly
+            setTimeout(() => {
+                badgeEl.classList.remove('text-fade-out');
+                headingEl.classList.remove('text-fade-out');
+                paragraphEl.classList.remove('text-fade-out');
+                button1El.classList.remove('text-fade-out');
+                button2El.classList.remove('text-fade-out');
+                
+                // Add fade-in class to start the fade-in animation
+                badgeEl.classList.add('text-fade-in');
+                headingEl.classList.add('text-fade-in');
+                paragraphEl.classList.add('text-fade-in');
+                button1El.classList.add('text-fade-in');
+                button2El.classList.add('text-fade-in');
+            }, 10); // Short delay to ensure CSS updates
+
+        }, fadeDuration); // Wait for fade-out to visually complete
+    }
+
+    // Set the interval for transitions
+    setInterval(updateHeroContent, intervalTime);
+    
+    // Initial classes for first load (ensures correct styling before first transition)
+    badgeEl.classList.add('text-fade-in');
+    headingEl.classList.add('text-fade-in');
+    paragraphEl.classList.add('text-fade-in');
+    button1El.classList.add('text-fade-in');
+    button2El.classList.add('text-fade-in');
 }
 
 // Add smooth scrolling to all anchor links

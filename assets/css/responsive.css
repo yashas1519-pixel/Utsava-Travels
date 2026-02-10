@@ -73,7 +73,7 @@
         right: -300px;
         width: 280px;
         height: 100vh;
-        background-color: var(--white);
+        background-color: var(--dark);
         box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
         padding: 8rem 2rem 2rem;
         z-index: 999;
@@ -99,6 +99,26 @@
         display: block;
         padding: 1rem 0;
         width: 100%;
+        color: var(--white) !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .nav-list a:hover, 
+    .nav-list a.active {
+        color: var(--primary-color) !important;
+    }
+    
+    /* Override header text color in mobile view */
+    .header .text-logo-main,
+    .header .text-logo-tagline,
+    .header.scrolled .text-logo-main,
+    .header.scrolled .text-logo-tagline {
+        color: var(--white);
+    }
+    
+    /* Handle header color change on scroll for mobile */
+    .header.scrolled {
+        background-color: rgba(0, 0, 0, 0.85);
     }
     
     .dropdown-menu {
@@ -221,6 +241,16 @@
     
     .booking-form {
         padding: 2rem;
+    }
+    
+    /* Hide booking form on homepage for mobile */
+    body:not(.inner-page) .booking-section {
+        display: none !important;
+    }
+    
+    /* Adjust hero content padding when booking form is hidden */
+    body:not(.inner-page) .hero-content {
+        padding-bottom: 5rem; /* Reduced padding since booking form is hidden */
     }
     
     .service-card,
